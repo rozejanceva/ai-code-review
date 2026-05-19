@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">FastAPI review console</p>
+            <h1>{{ app_name }}</h1>
+          </div>
+          <span class="status">Ready</span>
+        </header>
+
+        <nav class="actions" aria-label="Review modes">
+          <button class="mode is-active" data-panel="pastePanel">
+            <span aria-hidden="true">P</span>
+            Paste code
+          </button>
+          <button class="mode" data-panel="uploadPanel">
+            <span aria-hidden="true">U</span>
+            Upload file
+          </button>
+          <button class="mode" data-panel="prPanel">
+            <span aria-hidden="true">#</span>
+            Review PR
+          </button>
+        </nav>
+
+        <section id="pastePanel" class="panel is-active">
+          <form id="pasteForm">
+            <label for="code">Code</label>
+            <textarea id="code" name="code" spellcheck="false" placeholder="Paste code here"></textarea>
+            <p class="support-note">supports all languages</p>
+            <button class="primary" type="submit">Review code</button>
+          </form>
+        </section>
+
+        <section id="uploadPanel" class="panel">
+          <form id="uploadForm">
+            <label for="file">Source file</label>
+            <input id="file" name="file" type="file" />
+            <button class="primary" type="submit">Upload and review</button>
+          </form>
+        </section>
+
+        <section id="prPanel" class="panel">
+          <div class="setup">
+            <h2>GitHub PR review webhook</h2>
+            <p id="githubStatus" class="github-status">Checking GitHub setup...</p>
+            <p>
+              Add this app as a GitHub webhook for pull request events. It will review changed
+              lines and post inline comments on the pull request.
+            </p>
+            <button id="openGithub" class="primary" type="button">Open GitHub</button>
+            <dl>
+              <div>
+                <dt>Payload URL</dt>
+                <dd><code id="webhookUrl"></code></dd>
+              </div>
+              <div>
+                <dt>Content type</dt>
+                <dd><code>application/json</code></dd>
+              </div>
+              <div>
+                <dt>Events</dt>
+                <dd>Pull requests</dd>
+              </div>
+              <div>
+                <dt>Required app settings</dt>
+                <dd><code>GITHUB_TOKEN</code> and <code>GITHUB_WEBHOOK_SECRET</code> in <code>.env</code></dd>
+              </div>
+              <div>
+                <dt>How PR review starts</dt>
+                <dd>Open GitHub, upload or edit files in a branch, create a pull request, and GitHub sends this app a webhook.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </section>
+
+      <aside class="review">
+        <div class="review-head">
+          <h2>Review output</h2>
+          <button id="clearOutput" type="button">Clear</button>
+        </div>
+        <pre id="output">Choose a review mode to begin.</pre>
+      </aside>
+    </main>
+
+    <script src="/static/app.js?v=20260519-webhook"></script>
+  </body>
+</html>
