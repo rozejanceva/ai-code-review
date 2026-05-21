@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ai-code-review
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5-mini
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_WEBHOOK_SECRET
+        sync: false
+      - key: GITHUB_URL
+        value: https://github.com/rozejanceva/ai-code-review
+      - key: MAX_UPLOAD_BYTES
+        value: "200000"
+      - key: APP_NAME
+        value: AI Code Review

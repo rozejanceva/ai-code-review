@@ -47,3 +47,23 @@ The GitHub token needs permission to read pull requests and write pull request r
 For a fine-grained GitHub token, grant access to the repository you want to review and include pull request read/write permissions. Keep tokens in `.env`; do not paste GitHub tokens into issues, commits, or public chats.
 
 Once the webhook is installed, the PR review flow is automatic: upload or edit files on a branch, open a pull request, and GitHub sends this app a `pull_request` webhook. The app reviews the changed lines and posts inline comments with severity, current code, impact, and recommended fix.
+
+## Deploy on Render
+
+This repo includes `render.yaml`, so Render can create the service from the repository.
+
+1. Push this project to GitHub.
+2. In Render, choose **New +** > **Blueprint**.
+3. Connect `rozejanceva/ai-code-review`.
+4. Render will read `render.yaml`.
+5. Add the secret environment variables when Render asks:
+   - `OPENAI_API_KEY`
+   - `GITHUB_TOKEN`
+   - `GITHUB_WEBHOOK_SECRET`
+6. Deploy the service.
+
+After deploy, copy the Render URL and use this GitHub webhook payload URL:
+
+```text
+https://your-render-service.onrender.com/api/github/webhook
+```
