@@ -113,7 +113,7 @@ class GitHubService:
             f"**Current code:**\n```text\n{code}\n```\n\n"
             f"**Impact:** {finding.impact}\n\n"
             f"**Recommended fix:** {finding.recommended_fix}\n\n"
-            f"**Right code:**\n```text\n{finding.fixed_code or 'Needs project-specific context'}\n```"
+            f"**Fixed line:**\n```text\n{finding.fixed_code or 'Needs project-specific context'}\n```"
         )
 
     def _review_body(self, result: ReviewResult, summary_findings: list[Finding]) -> str:
@@ -137,7 +137,7 @@ class GitHubService:
                         f"```text\n{finding.code or 'Not provided'}\n```",
                         f"**Impact:** {finding.impact}",
                         f"**Recommended fix:** {finding.recommended_fix}",
-                        "**Right code:**",
+                        "**Fixed line:**",
                         f"```text\n{finding.fixed_code or 'Needs project-specific context'}\n```",
                     ]
                 )

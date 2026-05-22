@@ -95,9 +95,10 @@ class ReviewService:
             "for a GitHub review comment in this exact style: severity plus a short title, "
             "current code, impact, recommended fix, and right code. Titles should look like "
             "'Code injection vulnerability detected', not full sentences. Impact and "
-            "recommended_fix must each be one clear sentence. fixed_code must contain the "
-            "corrected code that should replace the risky current code when a safe correction "
-            "is possible; use null only when the right code depends on missing project context."
+            "recommended_fix must each be one clear sentence. fixed_code must contain only "
+            "the corrected replacement line or the smallest corrected snippet for the specific "
+            "issue. Do not return the whole file, whole class, or whole function. Use null only "
+            "when the right code depends on missing project context."
         )
         if inline_only:
             system_prompt += (
@@ -180,7 +181,7 @@ class ReviewService:
                         f"```text\n{finding.code or 'Not provided'}\n```",
                         f"**Impact:** {finding.impact}",
                         f"**Recommended fix:** {finding.recommended_fix}",
-                        "**Right code:**",
+                        "**Fixed line:**",
                         f"```text\n{finding.fixed_code or 'Needs project-specific context'}\n```",
                     ]
                 )

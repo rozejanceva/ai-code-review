@@ -45,5 +45,5 @@ def test_render_review_includes_finding_details() -> None:
 
     assert "**HIGH: Unsafe eval (app.py:12)**" in result.review
     assert "eval(value)" in result.review
-    assert "**Right code:**" in result.review
+    assert "**Fixed line:**" in result.review
     assert "safe_parse(value)" in result.review

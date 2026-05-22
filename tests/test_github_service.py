@@ -68,7 +68,7 @@ def test_build_review_comments_maps_only_added_lines() -> None:
     assert comments[0].line == 58
     assert comments[0].side == "RIGHT"
     assert "**HIGH: Code injection vulnerability detected**" in comments[0].body
-    assert "**Right code:**" in comments[0].body
+    assert "**Fixed line:**" in comments[0].body
     assert "safe_parse" in comments[0].body
     assert len(summary) == 1
 
