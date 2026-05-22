@@ -15,6 +15,7 @@ class Finding(BaseModel):
     code: str | None = None
     impact: str
     recommended_fix: str
+    fixed_code: str | None = None
 
 
 class ReviewResult(BaseModel):

@@ -36,6 +36,7 @@ def test_render_review_includes_finding_details() -> None:
                     "code": "eval(value)",
                     "impact": "Code execution.",
                     "recommended_fix": "Avoid eval.",
+                    "fixed_code": "safe_parse(value)",
                 }
             ],
         },
@@ -44,3 +45,5 @@ def test_render_review_includes_finding_details() -> None:
 
     assert "**HIGH: Unsafe eval (app.py:12)**" in result.review
     assert "eval(value)" in result.review
+    assert "**Right code:**" in result.review
+    assert "safe_parse(value)" in result.review

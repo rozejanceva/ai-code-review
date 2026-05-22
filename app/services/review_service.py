@@ -28,6 +28,7 @@ REVIEW_JSON_SCHEMA: dict[str, Any] = {
                     "code": {"type": ["string", "null"]},
                     "impact": {"type": "string"},
                     "recommended_fix": {"type": "string"},
+                    "fixed_code": {"type": ["string", "null"]},
                 },
                 "required": [
                     "severity",
@@ -37,6 +38,7 @@ REVIEW_JSON_SCHEMA: dict[str, Any] = {
                     "code",
                     "impact",
                     "recommended_fix",
+                    "fixed_code",
                 ],
             },
         },
@@ -91,9 +93,11 @@ class ReviewService:
             "performance risks, and maintainability problems. Be precise and avoid style-only "
             "nitpicks. Return strict JSON that matches the schema. Each finding must be written "
             "for a GitHub review comment in this exact style: severity plus a short title, "
-            "current code, impact, and recommended fix. Titles should look like "
+            "current code, impact, recommended fix, and right code. Titles should look like "
             "'Code injection vulnerability detected', not full sentences. Impact and "
-            "recommended_fix must each be one clear sentence."
+            "recommended_fix must each be one clear sentence. fixed_code must contain the "
+            "corrected code that should replace the risky current code when a safe correction "
+            "is possible; use null only when the right code depends on missing project context."
         )
         if inline_only:
             system_prompt += (
@@ -176,6 +180,8 @@ class ReviewService:
                         f"```text\n{finding.code or 'Not provided'}\n```",
                         f"**Impact:** {finding.impact}",
                         f"**Recommended fix:** {finding.recommended_fix}",
+                        "**Right code:**",
+                        f"```text\n{finding.fixed_code or 'Needs project-specific context'}\n```",
                     ]
                 )
             )

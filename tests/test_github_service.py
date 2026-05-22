@@ -47,6 +47,7 @@ def test_build_review_comments_maps_only_added_lines() -> None:
             code='calculation = eval(user_data.get("formula", "0"))',
             impact="This could cause issues in production.",
             recommended_fix="Use a safe expression parser.",
+            fixed_code='calculation = safe_parse(user_data.get("formula", "0"))',
         ),
         Finding(
             severity="LOW",
@@ -56,6 +57,7 @@ def test_build_review_comments_maps_only_added_lines() -> None:
             code="safe = True",
             impact="This is not on a changed line.",
             recommended_fix="Move to summary.",
+            fixed_code=None,
         ),
     ]
 
@@ -66,6 +68,8 @@ def test_build_review_comments_maps_only_added_lines() -> None:
     assert comments[0].line == 58
     assert comments[0].side == "RIGHT"
     assert "**HIGH: Code injection vulnerability detected**" in comments[0].body
+    assert "**Right code:**" in comments[0].body
+    assert "safe_parse" in comments[0].body
     assert len(summary) == 1
 
 
@@ -86,6 +90,7 @@ def test_review_body_includes_unmapped_findings() -> None:
             code="x = risky()",
             impact="Risky behavior.",
             recommended_fix="Make it safer.",
+            fixed_code="x = safe()",
         )
     ]
 
@@ -93,3 +98,4 @@ def test_review_body_includes_unmapped_findings() -> None:
 
     assert "Findings not tied to changed lines" in body
     assert "Unmapped problem" in body
+    assert "x = safe()" in body
