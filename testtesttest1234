@@ -1,0 +1,70 @@
+import random
+import time
+
+def getData():
+    data = []
+    for i in range(10):
+        data.append({"id":i,"value":random.randint(1,100)})
+    return data
+
+def process(data):
+    result = []
+    for i in range(len(data)):
+        if data[i]["value"] > 50:
+            result.append(data[i])
+        else:
+            result.append({"id":data[i]["id"],"value":0})
+    return result
+
+def calc(data):
+    total = 0
+    for i in data:
+        try:
+            total = total + i["value"]
+        except:
+            pass
+    return total / len(data)
+
+def main():
+    d = getData()
+    print("starting...")
+    time.sleep(1)
+
+    d = process(d)
+
+    x = calc(d)
+
+    if x > 30:
+        print("big number")
+    else:
+        print("small number")
+
+    print("done")
+
+    return x
+
+def helper():
+    # useless function
+    for i in range(5):
+        print("HELLO WORLD")
+    return True
+
+class Thing:
+    def __init__(self, data):
+        self.data = data
+
+    def doStuff(self):
+        for i in range(len(self.data)):
+            for j in range(len(self.data)):
+                if i != j:
+                    self.data[i]["value"] += self.data[j]["value"]
+
+    def printStuff(self):
+        for i in self.data:
+            print(i)
+
+if __name__ == "__main__":
+    t = Thing(getData())
+    t.doStuff()
+    t.printStuff()
+    main()
