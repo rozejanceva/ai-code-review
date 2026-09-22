@@ -1,0 +1,133 @@
+users = []
+
+def addUser(name,email,age):
+    if name != "":
+        if email != "":
+            if age > 0:
+                user = {"name":name,"email":email,"age":age}
+                users.append(user)
+                print("user added")
+            else:
+                print("bad age")
+        else:
+            print("email missing")
+    else:
+        print("name missing")
+
+
+def find_user(name):
+    for x in users:
+        if x["name"] == name:
+            print(x)
+            return x
+    print("not found")
+
+
+def deleteUser(name):
+    for x in users:
+        if x["name"] == name:
+            users.remove(x)
+            print("deleted")
+            return
+    print("user doesn't exist")
+
+
+def averageAge():
+    total = 0
+
+    for x in users:
+        total = total + x["age"]
+
+    avg = total / len(users)
+
+    print("Average age is " + str(avg))
+
+
+def saveUsers():
+    f = open("users.txt", "w")
+
+    for x in users:
+        f.write(
+            x["name"] + "," +
+            x["email"] + "," +
+            str(x["age"]) + "\n"
+        )
+
+    f.close()
+    print("saved")
+
+
+def loadUsers():
+    f = open("users.txt", "r")
+
+    lines = f.readlines()
+
+    for line in lines:
+        data = line.strip().split(",")
+
+        user = {
+            "name": data[0],
+            "email": data[1],
+            "age": int(data[2])
+        }
+
+        users.append(user)
+
+    f.close()
+
+
+def menu():
+
+    while True:
+
+        print("")
+        print("1 add user")
+        print("2 find user")
+        print("3 delete user")
+        print("4 average age")
+        print("5 show users")
+        print("6 save")
+        print("7 load")
+        print("8 exit")
+
+        option = input("choose: ")
+
+        if option == "1":
+            name = input("name: ")
+            email = input("email: ")
+            age = int(input("age: "))
+
+            addUser(name,email,age)
+
+        elif option == "2":
+
+            name = input("name: ")
+            find_user(name)
+
+        elif option == "3":
+
+            name = input("name: ")
+            deleteUser(name)
+
+        elif option == "4":
+            averageAge()
+
+        elif option == "5":
+            for x in users:
+                print(x)
+
+        elif option == "6":
+            saveUsers()
+
+        elif option == "7":
+            loadUsers()
+
+        elif option == "8":
+            print("bye")
+            break
+
+        else:
+            print("wrong option")
+
+
+menu()
